@@ -9,7 +9,7 @@ import re
 import html, json, os, secrets, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BASE = (sys.argv[1] if len(sys.argv) > 1 else "https://korin2525.github.io/tsumugi-shindan").rstrip("/")
+BASE = (sys.argv[1] if len(sys.argv) > 1 else "https://career-shindan.github.io").rstrip("/")
 c = json.load(open(os.path.join(HERE, "content.json"), encoding="utf-8"))
 
 tok_path = os.path.join(HERE, "tokens.json")
