@@ -67,7 +67,7 @@ for k, t in c["types"].items():
 <main class="wrap">
 <p class="eyebrow en">YOUR WORK TYPE</p>
 <div class="hero-type">
-<div class="emblem wide"><img src="../img/hero.png" alt="" onerror="this.parentNode.remove()"></div>
+<div class="emblem pic"><img src="../img/{k}.png" alt="" onerror="this.src='../img/hero.png'"></div>
 <p class="typename en">{e(t["en"])}</p><p class="typeja">{e(t["ja"])}</p>
 <p class="catch">{e(t["catch"])}</p>
 <div class="tags">{tags}</div>
