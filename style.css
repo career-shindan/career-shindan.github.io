@@ -1,6 +1,6 @@
 :root{
   --ivory:#F3FAFC; --paper:#FFFFFF; --ink:#1E2B38; --soft:#5E6B76;
-  --terra:#F26A4B; --green:#0AA6CB; --gold:#0B88A8; --line:#D6EBF1; --yellow:#F6E27A;
+  --terra:#F47A45; --green:#0A97BE; --gold:#0B7DA0; --line:#D6EBF1; --yellow:#F6E27A;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}

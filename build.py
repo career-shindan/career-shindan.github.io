@@ -18,7 +18,7 @@ for k in c["types"]:
 json.dump(tokens, open(tok_path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
 # イラストが届くまでの仮のシンボル（img/<タイプ>.png を置くと、そちらが出る）
-G, T, N = "#E3B92F", "#F26A4B", "#0A8FB0"
+G, T, N = "#E3B92F", "#F47A45", "#0A82A6"
 SYM = {
     "director": f'<rect x="70" y="70" width="60" height="60" fill="none" stroke="{N}" stroke-width="2"/><line x1="70" y1="100" x2="130" y2="100" stroke="{G}" stroke-width="2"/><circle cx="100" cy="100" r="6" fill="{T}"/>',
     "supporter": f'<circle cx="88" cy="100" r="26" fill="none" stroke="{N}" stroke-width="2"/><circle cx="112" cy="100" r="26" fill="none" stroke="{T}" stroke-width="2"/>',
