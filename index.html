@@ -40,16 +40,15 @@
   </div>
 
   <div class="rsec"><p class="rh"><span class="no en">01</span>あなたの本質</p><p class="body" id="rShort"></p></div>
-  <div class="rsec"><p class="rh"><span class="no en">02</span>あなたの才能バランス</p><div id="rBars"></div>
-    <p class="sub2">あなたの中に眠る、もう1つの才能</p><p class="second" id="rSecond"></p></div>
-  <div class="rsec"><p class="rh"><span class="no en">03</span>才能が光る瞬間</p><p class="body" id="rMoment"></p></div>
-  <div class="rsec"><p class="rh"><span class="no en">04</span>才能が開き始めるサイン</p><p class="body"><span id="rSign"></span>、それはあなたの才能が開き始めているサイン✨</p></div>
-  <div class="rsec"><p class="rh"><span class="no en">05</span>あなたに合うお仕事</p><div class="jobs" id="rJobs"></div></div>
-  <div class="rsec"><p class="rh"><span class="no en">06</span>才能が一気に花開くとき</p><p class="teaser" id="rTeaser"></p></div>
+  <div class="rsec"><p class="rh"><span class="no en">02</span>才能が光る瞬間</p><p class="body" id="rMoment"></p></div>
+  <div class="rsec"><p class="rh"><span class="no en">03</span>才能が開き始めるサイン</p><p class="body" id="rSign"></p></div>
+  <div class="rsec"><p class="rh"><span class="no en">04</span>あなたに合うお仕事</p><div class="jobs" id="rJobs"></div></div>
+  <div class="rsec"><p class="rh"><span class="no en">05</span>才能が一気に花開くとき</p><p class="teaser" id="rTeaser"></p></div>
 
   <div class="lock">
     <p class="en lock-en">TO BE CONTINUED</p>
     <h3>ここから先は、<br>あなただけの完全版</h3>
+    <p class="free">完全版を、今なら <b>無料</b> でお届け</p>
     <ul class="toc">
       <li>🔒 あなたの才能（くわしい鑑定）</li>
       <li>🔒 お仕事で活きる強み 3つ</li>
@@ -59,7 +58,6 @@
       <li>🔒 ここを越えると、一気に輝く</li>
       <li>🔒 つむぎからのメッセージ</li>
     </ul>
-    <p class="free">完全版は <b>無料</b> でお届けしています</p>
     <p style="font-size:14px;font-weight:700;margin-bottom:16px">LINEに登録して<br><span class="kw" id="rKw"></span> と送ってね</p>
     <a class="btn btn-terra" id="lineBtn" target="_blank" rel="noopener">LINEで完全版を受け取る</a>
   </div>
@@ -108,11 +106,6 @@ function finish(){
   $("rEn").textContent = t.en; $("rJa").textContent = t.ja; $("rCatch").textContent = t.catch;
   $("rTags").innerHTML = t.keywords.map(w => "<span>" + w + "</span>").join("");
   $("rShort").textContent = t.short; $("rTeaser").textContent = t.teaser;
-  const rank = Object.keys(score).sort((a, b) => score[b] - score[a]);
-  $("rBars").innerHTML = rank.slice(0, 3).map(r => { const p = Math.round(Math.floor(score[r]) / answers.length * 100);
-    return '<div class="barrow"><span>' + D.types[r].kw + '</span><i><b style="width:' + p + '%"></b></i><em class="en">' + p + '%</em></div>'; }).join("");
-  const s2 = D.types[rank[1]] || t;
-  $("rSecond").innerHTML = "<b>" + s2.kw + "</b>　" + s2.catch.replace("あなたは、", "");
   $("rMoment").textContent = t.moment; $("rSign").textContent = t.sign;
   $("rJobs").innerHTML = t.jobs.map(j => "<span>" + j + "</span>").join("") + '<span class="locked">🔒 ほか' + t.jobs_more + 'つ</span>';
   $("rKw").textContent = t.kw; $("note").textContent = D.note;
