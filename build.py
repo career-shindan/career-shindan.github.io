@@ -39,7 +39,7 @@ def emblem(k, prefix=""):
             f'onerror="this.outerHTML=this.nextElementSibling.innerHTML"><template>{emblem_svg(k)}</template></div>')
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">')
+         '<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">')
 
 # data.js（全文は入れない）
 short = {k: {"en": t["en"], "ja": t["ja"], "catch": t["catch"], "short": t["short"], "teaser": t["teaser"],
