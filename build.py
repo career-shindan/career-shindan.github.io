@@ -18,7 +18,7 @@ for k in c["types"]:
 json.dump(tokens, open(tok_path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
 # イラストが届くまでの仮のシンボル（img/<タイプ>.png を置くと、そちらが出る）
-G, T, N = "#E3B92F", "#F47A45", "#0A82A6"
+G, T, N = "#E0A92A", "#F2683C", "#1B1B1B"
 SYM = {
     "director": f'<rect x="70" y="70" width="60" height="60" fill="none" stroke="{N}" stroke-width="2"/><line x1="70" y1="100" x2="130" y2="100" stroke="{G}" stroke-width="2"/><circle cx="100" cy="100" r="6" fill="{T}"/>',
     "supporter": f'<circle cx="88" cy="100" r="26" fill="none" stroke="{N}" stroke-width="2"/><circle cx="112" cy="100" r="26" fill="none" stroke="{T}" stroke-width="2"/>',
@@ -30,16 +30,22 @@ SYM = {
     "leader": f'<path d="M56 138 L92 76 L108 102 L118 88 L146 138Z" fill="none" stroke="{N}" stroke-width="2"/><line x1="92" y1="76" x2="92" y2="58" stroke="{T}" stroke-width="2"/><path d="M92 58 L108 63 L92 68" fill="{T}"/>',
     "coordinator": f'<circle cx="100" cy="84" r="20" fill="none" stroke="{T}" stroke-width="2"/><circle cx="84" cy="110" r="20" fill="none" stroke="{N}" stroke-width="2"/><circle cx="116" cy="110" r="20" fill="none" stroke="{G}" stroke-width="2"/>',
 }
+TILE = {"director": "#F6E27A", "supporter": "#F6B8A2", "producer": "#F59A5E", "creator": "#EDB3CF", "analyst": "#9ED3DC",
+        "manager": "#B5D3A6", "planner": "#FBD56E", "leader": "#E9846C", "coordinator": "#C3DAEE"}
+INK = "#1B1B1B"
 def emblem_svg(k):
-    return (f'<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="100" r="96" fill="#E2F3F8"/>'
-            f'<circle cx="100" cy="100" r="86" fill="none" stroke="{G}" stroke-width="1" stroke-dasharray="2 5"/>{SYM[k]}</svg>')
+    sym = SYM[k].replace(f'stroke="{N}"', f'stroke="{INK}"').replace('stroke-width="2"', 'stroke-width="4"')
+    return (f'<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">'
+            f'<rect x="2" y="2" width="196" height="236" rx="14" fill="{TILE[k]}" stroke="{INK}" stroke-width="3"/>'
+            f'<path d="M30 220 V100 A70 70 0 0 1 170 100 V220Z" fill="#FFFDF7" stroke="{INK}" stroke-width="3"/>'
+            f'<g transform="translate(0,22)">{sym}</g></svg>')
 
 def emblem(k, prefix=""):
     return (f'<div class="emblem"><img src="{prefix}img/{k}.png" alt="" '
             f'onerror="this.outerHTML=this.nextElementSibling.innerHTML"><template>{emblem_svg(k)}</template></div>')
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">')
+         '<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">')
 
 # data.js（全文は入れない）
 short = {k: {"en": t["en"], "ja": t["ja"], "catch": t["catch"], "short": t["short"], "teaser": t["teaser"],
@@ -57,9 +63,10 @@ for k, t in c["types"].items():
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>{e(t["ja"])}｜{e(c["site_title"])}</title>
 {FONTS}<link rel="stylesheet" href="../style.css"></head>
-<body><main class="wrap">
+<body><header class="bar"><span class="logo en">TSUMUGI</span><span class="bar-sub">わたしらしい働き方診断</span></header>
+<main class="wrap">
 <p class="eyebrow en">YOUR WORK TYPE</p>
-<div class="card">
+<div class="hero-type">
 {emblem(k, "../")}
 <p class="typename en">{e(t["en"])}</p><p class="typeja">{e(t["ja"])}</p>
 <p class="catch">{e(t["catch"])}</p>
@@ -77,8 +84,7 @@ for k, t in c["types"].items():
 <a class="btn btn-terra" style="margin-top:20px" href="{e(c["posiwill_url"])}" target="_blank" rel="nofollow sponsored noopener">無料でお仕事の相談をしてみる</a>
 <p class="meta">私が相談したキャリアのコーチングはこちら<span class="pr">#PR</span></p></section>
 <p class="note">{e(c["note"])}</p>
-<footer class="en">TSUMUGI</footer>
-</main></body></html>
+</main><footer class="foot en">TSUMUGI</footer></body></html>
 """
     open(os.path.join(HERE, "full", f"{tokens[k]}.html"), "w", encoding="utf-8").write(page)
 

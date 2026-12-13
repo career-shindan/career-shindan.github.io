@@ -3,40 +3,41 @@
 <title>わたしらしい働き方診断｜つむぎ</title>
 <meta name="description" content="18の質問に答えるだけ。あなたの才能から、わたしらしい働き方が見つかる無料のお仕事診断。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-</head><body><main class="wrap">
+</head><body>
+<header class="bar"><span class="logo en">TSUMUGI</span><span class="bar-sub">わたしらしい働き方診断</span></header>
+<main class="wrap">
 
 <section id="top">
-  <p class="eyebrow en" style="margin-top:24px">FIND YOUR WORK STYLE</p>
-  <h1>あなたの才能から、<br>わたしらしい働き方を。</h1>
-  <div class="rule"></div>
-  <p class="lead">ふたつのうち、より「私らしい」ほうを
-直感で選ぶだけ。
-9つのタイプから、あなたの才能と
-輝ける働き方が見つかります。</p>
-  <div class="emblem" id="topEmblem"></div>
-  <button class="btn btn-main" onclick="start()">診断をはじめる</button>
+  <h1>わたしらしい<br>働き方診断</h1>
+  <p class="sub">才能から見つける「本当に合うお仕事」</p>
+  <div class="hero" id="hero"></div>
+  <p class="lead">ふたつのうち、より「私らしい」ほうを直感で選ぶだけ。<br>9つのタイプから、あなたの才能と、輝ける働き方が見つかります。</p>
+  <button class="btn" onclick="start()">診断をはじめる</button>
   <p class="meta">全18問・約3分・無料</p>
+  <hr class="dash">
+  <p class="h2">9つのタイプ</p>
+  <div class="types" id="types"></div>
 </section>
 
 <section id="quiz" class="hide">
   <p class="qno en" id="qno"></p>
   <div class="progress"><i id="bar"></i></div>
   <p class="qtitle">どちらが、より私らしい？</p>
-  <button class="choice" id="ca" onclick="pick('a')"><small>A</small><span></span></button>
-  <button class="choice" id="cb" onclick="pick('b')"><small>B</small><span></span></button>
+  <button class="choice" id="ca" onclick="pick('a')"><small>A</small><br><span></span></button>
+  <button class="choice" id="cb" onclick="pick('b')"><small>B</small><br><span></span></button>
   <div style="text-align:center"><button class="back" id="backBtn" onclick="back()">← ひとつ戻る</button></div>
 </section>
 
 <section id="result" class="hide">
   <p class="eyebrow en">YOUR WORK TYPE</p>
-  <div class="card">
+  <div class="hero-type">
     <div class="emblem" id="rEmblem"></div>
     <p class="typename en" id="rEn"></p><p class="typeja" id="rJa"></p>
     <p class="catch" id="rCatch"></p>
     <div class="tags" id="rTags"></div>
-    <p class="body" style="margin-top:18px;text-align:left" id="rShort"></p>
+    <p class="body" style="margin-top:16px;text-align:left" id="rShort"></p>
   </div>
   <p class="teaser" id="rTeaser"></p>
   <div class="lock">
@@ -46,27 +47,37 @@
       <li>あなたが輝ける働き方・合うお仕事</li>
       <li>才能が一気に輝く、たったひとつのコツ</li>
     </ul>
-    <p style="font-size:13.5px;margin-bottom:16px">LINEに登録して<br><span class="kw" id="rKw"></span> と送ってね</p>
-    <a class="btn btn-main" id="lineBtn" target="_blank" rel="noopener">LINEで全文を受け取る</a>
+    <p style="font-size:14px;font-weight:700;margin-bottom:16px">LINEに登録して<br><span class="kw" id="rKw"></span> と送ってね</p>
+    <a class="btn btn-terra" id="lineBtn" target="_blank" rel="noopener">LINEで全文を受け取る</a>
   </div>
   <button class="btn btn-ghost" onclick="location.reload()">もう一度診断する</button>
   <p class="note" id="note"></p>
 </section>
 
-<footer class="en">TSUMUGI</footer>
 </main>
+<footer class="foot en">TSUMUGI</footer>
 <script src="data.js"></script>
 <script>
-const D = window.SHINDAN, Q = D.questions;
+const D = window.SHINDAN, Q = D.questions, K = Object.keys(D.types);
 let i = 0, answers = [];
 const $ = id => document.getElementById(id);
 const show = id => ["top","quiz","result"].forEach(s => $(s).classList.toggle("hide", s !== id));
-function emblem(el, k){
-  const img = new Image();
-  img.onload = () => { el.innerHTML = ""; el.appendChild(img); };
-  el.innerHTML = D.types[k].svg; img.src = "img/" + k + ".png";
+function art(k){ // イラスト（img/<タイプ>.png）があればそれを、なければ仮のシンボル
+  const w = document.createElement("div"); w.innerHTML = D.types[k].svg;
+  const img = new Image(); img.alt = D.types[k].ja;
+  img.onload = () => w.replaceChildren(img); img.src = "img/" + k + ".png";
+  return w;
 }
-emblem($("topEmblem"), "creator");
+// トップの大きい絵：img/hero.png があればそれ、なければ9タイプを並べる
+(function(){
+  const h = $("hero"), img = new Image(); img.alt = "";
+  const g = document.createElement("div"); g.className = "hero-grid";
+  K.forEach(k => g.appendChild(art(k))); h.appendChild(g);
+  img.onload = () => h.replaceChildren(img); img.src = "img/hero.png";
+  K.forEach(k => { const c = document.createElement("div"); c.className = "tcard";
+    c.appendChild(art(k)); c.insertAdjacentHTML("beforeend", "<p><b>" + D.types[k].kw + "</b>" + D.types[k].catch.replace("あなたは、","") + "</p>");
+    $("types").appendChild(c); });
+})();
 function start(){ i = 0; answers = []; show("quiz"); render(); window.scrollTo(0,0); }
 function render(){
   $("qno").textContent = "Q" + (i+1) + " / " + Q.length;
@@ -80,7 +91,7 @@ function back(){ if (i > 0){ i--; render(); } }
 function finish(){
   const score = {}; answers.forEach((k, n) => { score[k] = (score[k] || 0) + 1 + n / 1000; }); // 同点は後半の答えを優先
   const k = Object.keys(score).sort((a, b) => score[b] - score[a])[0], t = D.types[k];
-  emblem($("rEmblem"), k);
+  $("rEmblem").replaceChildren(art(k));
   $("rEn").textContent = t.en; $("rJa").textContent = t.ja; $("rCatch").textContent = t.catch;
   $("rTags").innerHTML = t.keywords.map(w => "<span>" + w + "</span>").join("");
   $("rShort").textContent = t.short; $("rTeaser").textContent = t.teaser;
