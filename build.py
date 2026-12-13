@@ -1,3 +1,4 @@
+import re
 """content.json から診断のページを作る。
 - data.js        … 質問と短い結果（トップの診断ページが読む）
 - full/<鍵>.html … タイプごとの全文ページ（LINE で渡す限定リンク）
@@ -56,6 +57,7 @@ open(os.path.join(HERE, "data.js"), "w", encoding="utf-8").write("window.SHINDAN
 e = lambda s: html.escape(s)
 os.makedirs(os.path.join(HERE, "full"), exist_ok=True)
 for k, t in c["types"].items():
+    talent_html = re.sub(r"(【[^】]+】)", r'<b class="mid">\1</b>', e(t["talent"]))
     strengths = "".join(f'<div class="str"><b>{e(a)}</b><p>{e(b)}</p></div>' for a, b in t["strengths"])
     jobs = "".join(f"<span>{e(j)}</span>" for j in t["jobs"])
     tags = "".join(f"<span>{e(w)}</span>" for w in t["keywords"])
@@ -72,7 +74,7 @@ for k, t in c["types"].items():
 <p class="catch">{e(t["catch"])}</p>
 <div class="tags">{tags}</div>
 </div>
-<section class="sec"><h2>あなたの才能（完全版）<span class="en">TALENT</span></h2><p class="body">{e(t["talent"])}</p></section>
+<section class="sec"><h2>あなたの才能（完全版）<span class="en">TALENT</span></h2><p class="body">{talent_html}</p></section>
 <section class="sec"><h2>お仕事で活きる強み<span class="en">STRENGTHS</span></h2>{strengths}</section>
 <section class="sec"><h2>あなたが輝ける働き方<span class="en">WORK STYLE</span></h2><p class="body">{e(t["workstyle"])}</p></section>
 <section class="sec"><h2>才能を活かせるお仕事<span class="en">CAREER IDEAS</span></h2><div class="jobs">{jobs}</div></section>
