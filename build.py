@@ -72,13 +72,13 @@ for k, t in c["types"].items():
 <p class="catch">{e(t["catch"])}</p>
 <div class="tags">{tags}</div>
 </div>
-<section class="sec"><h2>あなたの才能<span class="en">TALENT</span></h2><p class="body">{e(t["talent"])}</p></section>
+<section class="sec"><h2>あなたの才能（完全版）<span class="en">TALENT</span></h2><p class="body">{e(t["talent"])}</p></section>
 <section class="sec"><h2>お仕事で活きる強み<span class="en">STRENGTHS</span></h2>{strengths}</section>
 <section class="sec"><h2>あなたが輝ける働き方<span class="en">WORK STYLE</span></h2><p class="body">{e(t["workstyle"])}</p></section>
 <section class="sec"><h2>才能を活かせるお仕事<span class="en">CAREER IDEAS</span></h2><div class="jobs">{jobs}</div></section>
-<section class="sec"><h2>才能が曇りやすいとき<span class="en">SHADOW</span></h2><p class="body">{e(t["cloud"])}</p></section>
-<section class="sec"><h2>ここを越えると、一気に輝く<span class="en">BLOOM</span></h2><p class="body">{e(t["shine"])}</p></section>
-<section class="sec"><h2>つむぎからのメッセージ<span class="en">MESSAGE</span></h2><div class="msg">{e(t["message"])}</div></section>
+<section class="sec"><h2>選ぶと苦労しやすいお仕事<span class="en">CAUTION</span></h2><p class="body">{e(t["cloud"])}</p></section>
+<section class="sec"><h2>仕事でありがちな壁と乗り越え方<span class="en">BREAKTHROUGH</span></h2><p class="body">{e(t["shine"])}</p></section>
+<section class="sec"><h2>あなたに合うお仕事の始め方<span class="en">FIRST STEP</span></h2><div class="msg">{e(t["message"])}</div></section>
 <section class="sec"><h2>つむぎの話<span class="en">MY STORY</span></h2><div class="voice">{e(c["voice"])}</div></section>
 <section class="sec"><p class="body">{e(c["cta_lead"])}</p>
 <a class="btn btn-terra" style="margin-top:20px" href="{e(c["posiwill_url"])}" target="_blank" rel="nofollow sponsored noopener">無料でお仕事の相談をしてみる</a>
