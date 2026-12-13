@@ -63,7 +63,7 @@ for k, t in c["types"].items():
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>{e(t["ja"])}｜{e(c["site_title"])}</title>
 {FONTS}<link rel="stylesheet" href="../style.css"></head>
-<body><header class="bar"><span class="logo en">TSUMUGI</span><span class="bar-sub">わたしらしい働き方診断</span></header>
+<body><header class="bar"><span class="logo">わたしらしい働き方診断</span><span class="bar-sub en">TSUMUGI</span></header>
 <main class="wrap">
 <p class="eyebrow en">YOUR WORK TYPE</p>
 <div class="hero-type">
