@@ -56,13 +56,23 @@
       <li>🔒 才能を活かせるお仕事（全6つ）</li>
       <li>🔒 選ぶと苦労しやすいお仕事</li>
       <li>🔒 仕事でありがちな壁と乗り越え方</li>
+      <li>🔒 ほかのタイプとの相性（喜ばれやすい・理解されにくい）</li>
       <li>🔒 あなたに合うお仕事の始め方</li>
     </ul>
     <p style="font-size:14px;font-weight:700;margin-bottom:16px">LINEに登録して<br><span class="kw" id="rKw"></span> と送ってみて</p>
     <a class="btn btn-terra" id="lineBtn" target="_blank" rel="noopener">LINEで完全版を受け取る</a>
   </div>
-  <button class="btn btn-ghost" onclick="location.reload()">もう一度診断する</button>
+  <div class="share">
+    <p class="share-h">結果をシェアする</p>
+    <div class="share-btns">
+      <a id="shThreads" target="_blank" rel="noopener">Threads</a>
+      <a id="shX" target="_blank" rel="noopener">X</a>
+      <a id="shLine" target="_blank" rel="noopener">LINE</a>
+      <button type="button" id="shCopy" onclick="copyShare()">リンクをコピー</button>
+    </div>
+  </div>
   <p class="note" id="note"></p>
+  <button class="btn btn-ghost" onclick="location.reload()">もう一度診断する</button>
 </section>
 
 </main>
@@ -112,7 +122,22 @@ function finish(){
   $("rKw").textContent = t.kw; $("note").textContent = D.note;
   const b = $("lineBtn");
   if (D.line_url) b.href = D.line_url; else { b.removeAttribute("href"); b.textContent = "※LINEのURL待ち"; }
+  setShare(t);
   show("result"); window.scrollTo(0,0);
+}
+// シェア：結果のタイプ＋診断のトップのURL（完全版のURLは出さない）
+const SHARE_URL = "https://korin2525.github.io/tsumugi-shindan/";
+let shareText = "";
+function setShare(t){
+  shareText = "わたしは【" + t.ja + "】でした！\n" + t.catch + "\n\n18問・約3分の無料診断👇\n#わたしらしい働き方診断";
+  const all = encodeURIComponent(shareText + "\n" + SHARE_URL);
+  $("shThreads").href = "https://www.threads.net/intent/post?text=" + all;
+  $("shX").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText) + "&url=" + encodeURIComponent(SHARE_URL);
+  $("shLine").href = "https://line.me/R/share?text=" + all;
+}
+function copyShare(){
+  const b = $("shCopy"), done = () => { b.textContent = "コピーしました！"; setTimeout(() => b.textContent = "リンクをコピー", 2000); };
+  navigator.clipboard.writeText(shareText + "\n" + SHARE_URL).then(done, () => { prompt("コピーしてね", SHARE_URL); });
 }
 </script>
 </body></html>
