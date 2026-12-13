@@ -51,7 +51,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
 # data.js（全文は入れない）
 short = {k: {"en": t["en"], "ja": t["ja"], "catch": t["catch"], "short": t["short"], "teaser": t["teaser"],
              "keywords": t["keywords"], "color": TILE[k], "moment": t["moment"], "caution": t["caution"], "jobs": t["jobs"][:2], "jobs_more": len(t["jobs"]) - 2, "kw": t["ja"].replace("タイプ", ""), "svg": emblem_svg(k)} for k, t in c["types"].items()}
-data = {"questions": c["questions"], "types": short, "line_url": c["line_url"], "note": c["note"]}
+data = {"questions": c["questions"], "types": short, "line_url": c["line_url"], "line_id": c.get("line_id", ""), "note": c["note"]}
 open(os.path.join(HERE, "data.js"), "w", encoding="utf-8").write("window.SHINDAN=" + json.dumps(data, ensure_ascii=False) + ";\n")
 
 e = lambda s: html.escape(s)
@@ -67,7 +67,7 @@ for k, t in c["types"].items():
     def rcard(o, text, tip=""):
         ot = c["types"][o]
         return (f'<div class="rel"><div class="rel-who" style="background:{TILE[o]}"><img src="../img/{o}.png" alt=""><b>{e(ot["ja"])}</b></div>'
-                f'<p>{e(text)}</p>' + (f'<p class="rel-tip">💡 {e(tip)}</p>' if tip else "") + '</div>')
+                f'<p>{e(text)}</p>' + (f'<p class="rel-tip"><span class="rel-kotsu">うまくいくコツ</span>{e(tip)}</p>' if tip else "") + '</div>')
     rel_html = "" if not rel else (
         '<section class="sec"><h2>ほかのタイプとの相性<span class="en">RELATIONS</span></h2>'
         '<p class="rel-h">あなたが喜ばれやすいタイプ</p>' + "".join(rcard(o, x) for o, x in rel["good"]) +
