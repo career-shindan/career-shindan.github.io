@@ -59,6 +59,11 @@ os.makedirs(os.path.join(HERE, "full"), exist_ok=True)
 for k, t in c["types"].items():
     work_html = re.sub(r"(【[^】]+】)", r'<b class="mid">\1</b>', e(t["workstyle"]))
     shine_html = re.sub(r"(【[^】]+】)", r'<b class="mid">\1</b>', e(t["shine"]))
+    bridge_html = ""
+    if c.get("bridge") and t.get("place"):
+        b = e(c["bridge"].format(ja=t["ja"], place=t["place"]))
+        b = b.replace("【", '<b class="place">').replace("】", "</b>")
+        bridge_html = f'<section class="sec"><h2>才能がわかった、その次に<span class="en">NEXT</span></h2><p class="body">{b}</p></section>'
     talent_html = re.sub(r"(【[^】]+】)", r'<b class="mid">\1</b>', e(t["talent"]))
     strengths = "".join(f'<div class="str"><b>{e(a)}</b><p>{e(b)}</p></div>' for a, b in t["strengths"])
     jobs = "".join(f"<span>{e(j)}</span>" for j in t["jobs"])
@@ -94,6 +99,7 @@ for k, t in c["types"].items():
 <section class="sec"><h2>仕事でありがちな壁と乗り越え方<span class="en">BREAKTHROUGH</span></h2><p class="body">{shine_html}</p></section>
 {rel_html}
 <section class="sec"><h2>あなたに合うお仕事の始め方<span class="en">FIRST STEP</span></h2><div class="msg">{e(t["message"])}</div></section>
+{bridge_html}
 <section class="sec"><h2>つむぎの話<span class="en">MY STORY</span></h2><div class="voice">{e(c["voice"])}<a class="btn btn-terra vbtn" href="{e(c["posiwill_url"])}" target="_blank" rel="nofollow sponsored noopener">無料でお仕事の相談をしてみる</a><p class="meta" style="margin-top:8px"><span class="pr" style="margin-left:0">#PR</span></p></div></section>
 <p class="note">{e(c["note"])}</p>
 <a class="btn btn-ghost" href="../index.html">もう一度診断する</a>
