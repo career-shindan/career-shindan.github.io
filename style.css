@@ -35,7 +35,7 @@ h1{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:27px;lin
 .card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:36px 26px;text-align:center;margin-top:8px}
 .typename{font-size:26px;letter-spacing:.14em;color:var(--green);margin-top:4px;word-break:break-all}
 .typeja{font-size:13px;color:var(--soft)}
-.catch{font-family:"M PLUS Rounded 1c",sans-serif;font-size:19px;line-height:1.7;margin:20px 0 4px;text-wrap:balance}
+.catch{font-family:"M PLUS Rounded 1c",sans-serif;font-size:19px;line-height:1.7;margin:20px 0 4px;text-wrap:balance;font-weight:700}
 .tags{margin-top:14px}
 .tags span{display:inline-block;font-size:12px;color:var(--terra);border:1px solid var(--terra);border-radius:999px;padding:2px 12px;margin:3px}
 .body{white-space:pre-line;font-size:14.5px}
