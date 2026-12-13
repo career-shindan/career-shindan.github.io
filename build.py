@@ -18,7 +18,7 @@ for k in c["types"]:
 json.dump(tokens, open(tok_path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
 # イラストが届くまでの仮のシンボル（img/<タイプ>.png を置くと、そちらが出る）
-G, T, N = "#B08D57", "#B95F3C", "#2F4A3A"
+G, T, N = "#E3B92F", "#F26A4B", "#0A8FB0"
 SYM = {
     "director": f'<rect x="70" y="70" width="60" height="60" fill="none" stroke="{N}" stroke-width="2"/><line x1="70" y1="100" x2="130" y2="100" stroke="{G}" stroke-width="2"/><circle cx="100" cy="100" r="6" fill="{T}"/>',
     "supporter": f'<circle cx="88" cy="100" r="26" fill="none" stroke="{N}" stroke-width="2"/><circle cx="112" cy="100" r="26" fill="none" stroke="{T}" stroke-width="2"/>',
@@ -31,7 +31,7 @@ SYM = {
     "coordinator": f'<circle cx="100" cy="84" r="20" fill="none" stroke="{T}" stroke-width="2"/><circle cx="84" cy="110" r="20" fill="none" stroke="{N}" stroke-width="2"/><circle cx="116" cy="110" r="20" fill="none" stroke="{G}" stroke-width="2"/>',
 }
 def emblem_svg(k):
-    return (f'<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="100" r="96" fill="#EFE5D6"/>'
+    return (f'<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="100" r="96" fill="#E2F3F8"/>'
             f'<circle cx="100" cy="100" r="86" fill="none" stroke="{G}" stroke-width="1" stroke-dasharray="2 5"/>{SYM[k]}</svg>')
 
 def emblem(k, prefix=""):
