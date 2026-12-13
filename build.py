@@ -49,7 +49,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
 
 # data.js（全文は入れない）
 short = {k: {"en": t["en"], "ja": t["ja"], "catch": t["catch"], "short": t["short"], "teaser": t["teaser"],
-             "keywords": t["keywords"], "moment": t["moment"], "caution": t["caution"], "jobs": t["jobs"][:2], "jobs_more": len(t["jobs"]) - 2, "kw": t["ja"].replace("タイプ", ""), "svg": emblem_svg(k)} for k, t in c["types"].items()}
+             "keywords": t["keywords"], "color": TILE[k], "moment": t["moment"], "caution": t["caution"], "jobs": t["jobs"][:2], "jobs_more": len(t["jobs"]) - 2, "kw": t["ja"].replace("タイプ", ""), "svg": emblem_svg(k)} for k, t in c["types"].items()}
 data = {"questions": c["questions"], "types": short, "line_url": c["line_url"], "note": c["note"]}
 open(os.path.join(HERE, "data.js"), "w", encoding="utf-8").write("window.SHINDAN=" + json.dumps(data, ensure_ascii=False) + ";\n")
 
@@ -67,7 +67,7 @@ for k, t in c["types"].items():
 <main class="wrap">
 <p class="eyebrow en">YOUR WORK TYPE</p>
 <div class="hero-type">
-{emblem(k, "../")}
+<div class="emblem wide"><img src="../img/hero.png" alt="" onerror="this.parentNode.remove()"></div>
 <p class="typename en">{e(t["en"])}</p><p class="typeja">{e(t["ja"])}</p>
 <p class="catch">{e(t["catch"])}</p>
 <div class="tags">{tags}</div>

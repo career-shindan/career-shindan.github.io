@@ -33,7 +33,7 @@
 <section id="result" class="hide">
   <p class="eyebrow en">YOUR WORK TYPE</p>
   <div class="hero-type">
-    <div class="emblem" id="rEmblem"></div>
+    <div class="emblem wide" id="rEmblem"><img src="img/hero.png" alt="" onerror="this.parentNode.remove()"></div>
     <p class="typename en" id="rEn"></p><p class="typeja" id="rJa"></p>
     <p class="catch" id="rCatch"></p>
     <div class="tags" id="rTags"></div>
@@ -86,7 +86,7 @@ function art(k){ // イラスト（img/<タイプ>.png）があればそれを�
   K.forEach(k => g.appendChild(art(k))); h.appendChild(g);
   img.onload = () => h.replaceChildren(img); img.src = "img/hero.png";
   K.forEach(k => { const c = document.createElement("div"); c.className = "tcard";
-    c.appendChild(art(k)); c.insertAdjacentHTML("beforeend", "<p><b>" + D.types[k].kw + "</b>" + D.types[k].catch.replace("あなたは、","") + "</p>");
+    c.innerHTML = '<div class="tname" style="background:' + D.types[k].color + '"><span class="en">' + D.types[k].en + '</span><b>' + D.types[k].kw + '</b></div><p>' + D.types[k].catch.replace("あなたは、","") + '</p>';
     $("types").appendChild(c); });
 })();
 function start(){ i = 0; answers = []; show("quiz"); render(); window.scrollTo(0,0); }
@@ -102,7 +102,7 @@ function back(){ if (i > 0){ i--; render(); } }
 function finish(){
   const score = {}; answers.forEach((k, n) => { score[k] = (score[k] || 0) + 1 + n / 1000; }); // 同点は後半の答えを優先
   const k = Object.keys(score).sort((a, b) => score[b] - score[a])[0], t = D.types[k];
-  $("rEmblem").replaceChildren(art(k));
+  
   $("rEn").textContent = t.en; $("rJa").textContent = t.ja; $("rCatch").textContent = t.catch;
   $("rTags").innerHTML = t.keywords.map(w => "<span>" + w + "</span>").join("");
   $("rShort").textContent = t.short; $("rTeaser").textContent = t.teaser;
