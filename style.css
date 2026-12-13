@@ -87,3 +87,24 @@ h1{font-weight:900;font-size:30px;line-height:1.5;text-align:center;margin-top:6
 .pr{font-size:11px;border:1.5px solid var(--ink);border-radius:4px;padding:0 6px;margin-left:6px}
 .note{font-size:12px;margin-top:36px;line-height:1.8;padding-top:20px;border-top:2px dashed var(--ink)}
 .foot{text-align:center;font-size:13px;padding:22px 0 30px;border-top:2px solid var(--ink);max-width:520px;margin:0 auto;letter-spacing:.2em}
+
+/* 結果：占いサイトのような章立て */
+.rsec{margin-top:34px;padding-top:24px;border-top:2px solid var(--ink)}
+.rh{font-weight:900;font-size:18px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.rh .no{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;letter-spacing:0}
+.rsec .teaser{margin-top:0}
+.barrow{display:grid;grid-template-columns:7.5em 1fr 3em;align-items:center;gap:8px;font-size:13.5px;font-weight:900;margin-bottom:8px}
+.barrow i{height:14px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);overflow:hidden}
+.barrow b{display:block;height:100%;background:var(--yellow)}
+.barrow:first-child b{background:var(--terra)}
+.barrow em{font-style:normal;font-size:13px;text-align:right}
+.sub2{font-size:13px;font-weight:900;margin-top:16px}
+.second{background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:10px 14px;font-size:14.5px;font-weight:700;margin-top:6px}
+.jobs .locked{background:var(--ink);color:#fff}
+.lock-en{font-size:12px}
+.toc{list-style:none;text-align:left;display:inline-block;font-size:14px;font-weight:700;margin:10px 0 16px}
+.toc li{padding:6px 0;border-bottom:1.5px dashed var(--ink)}
+.lock .toc li:before{content:none}
+.free{font-size:15px;font-weight:900;margin-bottom:8px}
+.free b{background:var(--yellow);padding:0 6px}
+.rsec .body{word-break:auto-phrase}
