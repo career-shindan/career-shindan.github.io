@@ -41,7 +41,7 @@
 
   <div class="rsec"><p class="rh"><span class="no en">01</span>あなたの本質</p><p class="body" id="rShort"></p></div>
   <div class="rsec"><p class="rh"><span class="no en">02</span>才能が光る瞬間</p><p class="body" id="rMoment"></p></div>
-  <div class="rsec"><p class="rh"><span class="no en">03</span>才能が開き始めるサイン</p><p class="body" id="rSign"></p></div>
+  <div class="rsec"><p class="rh"><span class="no en">03</span>お仕事で気をつけたいポイント</p><p class="body" id="rCaution"></p></div>
   <div class="rsec"><p class="rh"><span class="no en">04</span>あなたに合うお仕事</p><div class="jobs" id="rJobs"></div></div>
   <div class="rsec"><p class="rh"><span class="no en">05</span>才能が一気に花開くとき</p><p class="teaser" id="rTeaser"></p></div>
 
@@ -106,7 +106,7 @@ function finish(){
   $("rEn").textContent = t.en; $("rJa").textContent = t.ja; $("rCatch").textContent = t.catch;
   $("rTags").innerHTML = t.keywords.map(w => "<span>" + w + "</span>").join("");
   $("rShort").textContent = t.short; $("rTeaser").textContent = t.teaser;
-  $("rMoment").textContent = t.moment; $("rSign").textContent = t.sign;
+  $("rMoment").textContent = t.moment; $("rCaution").textContent = t.caution;
   $("rJobs").innerHTML = t.jobs.map(j => "<span>" + j + "</span>").join("") + '<span class="locked">🔒 ほか' + t.jobs_more + 'つ</span>';
   $("rKw").textContent = t.kw; $("note").textContent = D.note;
   const b = $("lineBtn");
