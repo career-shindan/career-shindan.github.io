@@ -57,6 +57,7 @@ open(os.path.join(HERE, "data.js"), "w", encoding="utf-8").write("window.SHINDAN
 e = lambda s: html.escape(s)
 os.makedirs(os.path.join(HERE, "full"), exist_ok=True)
 for k, t in c["types"].items():
+    work_html = re.sub(r"(【[^】]+】)", r'<b class="mid">\1</b>', e(t["workstyle"]))
     talent_html = re.sub(r"(【[^】]+】)", r'<b class="mid">\1</b>', e(t["talent"]))
     strengths = "".join(f'<div class="str"><b>{e(a)}</b><p>{e(b)}</p></div>' for a, b in t["strengths"])
     jobs = "".join(f"<span>{e(j)}</span>" for j in t["jobs"])
@@ -75,8 +76,8 @@ for k, t in c["types"].items():
 <div class="tags">{tags}</div>
 </div>
 <section class="sec"><h2>あなたの才能（完全版）<span class="en">TALENT</span></h2><p class="body">{talent_html}</p></section>
-<section class="sec"><h2>お仕事で活きる強み<span class="en">STRENGTHS</span></h2>{strengths}</section>
-<section class="sec"><h2>あなたが輝ける働き方<span class="en">WORK STYLE</span></h2><p class="body">{e(t["workstyle"])}</p></section>
+<section class="sec"><h2>お仕事で活かせる3つの強み<span class="en">STRENGTHS</span></h2>{strengths}</section>
+<section class="sec"><h2>あなたが輝ける働き方<span class="en">WORK STYLE</span></h2><p class="body">{work_html}</p></section>
 <section class="sec"><h2>才能を活かせるお仕事<span class="en">CAREER IDEAS</span></h2><div class="jobs">{jobs}</div></section>
 <section class="sec"><h2>選ぶと苦労しやすいお仕事<span class="en">CAUTION</span></h2><p class="body">{e(t["cloud"])}</p></section>
 <section class="sec"><h2>仕事でありがちな壁と乗り越え方<span class="en">BREAKTHROUGH</span></h2><p class="body">{e(t["shine"])}</p></section>
