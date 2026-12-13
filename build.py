@@ -82,10 +82,7 @@ for k, t in c["types"].items():
 <section class="sec"><h2>選ぶと苦労しやすいお仕事<span class="en">CAUTION</span></h2><p class="body">{e(t["cloud"])}</p></section>
 <section class="sec"><h2>仕事でありがちな壁と乗り越え方<span class="en">BREAKTHROUGH</span></h2><p class="body">{e(t["shine"])}</p></section>
 <section class="sec"><h2>あなたに合うお仕事の始め方<span class="en">FIRST STEP</span></h2><div class="msg">{e(t["message"])}</div></section>
-<section class="sec"><h2>つむぎの話<span class="en">MY STORY</span></h2><div class="voice">{e(c["voice"])}</div></section>
-<section class="sec"><p class="body">{e(c["cta_lead"])}</p>
-<a class="btn btn-terra" style="margin-top:20px" href="{e(c["posiwill_url"])}" target="_blank" rel="nofollow sponsored noopener">無料でお仕事の相談をしてみる</a>
-<p class="meta">私が相談したキャリアのコーチングはこちら<span class="pr">#PR</span></p></section>
+<section class="sec"><h2>つむぎの話<span class="en">MY STORY</span></h2><div class="voice">{e(c["voice"])}<a class="btn btn-terra vbtn" href="{e(c["posiwill_url"])}" target="_blank" rel="nofollow sponsored noopener">無料でお仕事の相談をしてみる</a><p class="meta" style="margin-top:8px"><span class="pr" style="margin-left:0">#PR</span></p></div></section>
 <p class="note">{e(c["note"])}</p>
 </main><footer class="foot en">TSUMUGI</footer></body></html>
 """
