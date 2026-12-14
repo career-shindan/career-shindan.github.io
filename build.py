@@ -100,10 +100,10 @@ for k, t in c["types"].items():
 {rel_html}
 <section class="sec"><h2>あなたに合うお仕事の始め方<span class="en">FIRST STEP</span></h2><div class="msg">{e(t["message"])}</div></section>
 {bridge_html}
-<section class="sec"><h2>つむぎの話<span class="en">MY STORY</span></h2><div class="voice">{e(c["voice"])}<a class="btn btn-terra vbtn" href="{e(c["posiwill_url"])}" target="_blank" rel="nofollow sponsored noopener">無料でお仕事の相談をしてみる</a><p class="meta" style="margin-top:8px"><span class="pr" style="margin-left:0">#PR</span></p></div></section>
+<section class="sec"><h2>つむぎの話<span class="en">MY STORY</span></h2><div class="voice">{e(c["voice"])}<a class="btn btn-terra vbtn" data-goatcounter-click="5_相談ボタン_{t["ja"]}" href="{e(c["posiwill_url"])}" target="_blank" rel="nofollow sponsored noopener">無料でお仕事の相談をしてみる</a><p class="meta" style="margin-top:8px"><span class="pr" style="margin-left:0">#PR</span></p></div></section>
 <p class="note">{e(c["note"])}</p>
 <a class="btn btn-ghost" href="../index.html">もう一度診断する</a>
-</main><footer class="foot en">TSUMUGI</footer></body></html>
+</main><footer class="foot en">TSUMUGI</footer><script data-goatcounter="https://career-shindan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
 """
     open(os.path.join(HERE, "full", f"{tokens[k]}.html"), "w", encoding="utf-8").write(page)
 

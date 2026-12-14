@@ -61,7 +61,7 @@
       <li>🔒 あなたに合うお仕事の始め方</li>
     </ul>
     <p style="font-size:14px;font-weight:700;margin-bottom:16px">下のボタンを押すと、LINEに<br><span class="kw" id="rKw"></span> と入った状態で開くので<br>そのまま送信してね</p>
-    <a class="btn btn-terra" id="lineBtn" target="_blank" rel="noopener">LINEで完全版を受け取る</a>
+    <a class="btn btn-terra" id="lineBtn" data-goatcounter-click="3_LINEボタン" target="_blank" rel="noopener">LINEで完全版を受け取る</a>
   </div>
   <div class="share" id="shareBox">
     <p class="share-h">結果をシェアする</p>
@@ -100,7 +100,8 @@ function art(k){ // イラスト（img/<タイプ>.png）があればそれを�
     c.innerHTML = '<div class="tname" style="background:' + D.types[k].color + '"><img src="img/' + k + '.png" alt=""><span class="en">' + D.types[k].en + '</span><b>' + D.types[k].kw + '</b></div><p>' + D.types[k].catch.replace("あなたは、","") + '</p>';
     $("types").appendChild(c); });
 })();
-function start(){ i = 0; answers = []; show("quiz"); render(); window.scrollTo(0,0); }
+function ev(n){ try{ if(window.goatcounter && goatcounter.count) goatcounter.count({path:n, title:n, event:true}); }catch(e){} }
+function start(){ ev("1_診断スタート"); i = 0; answers = []; show("quiz"); render(); window.scrollTo(0,0); }
 function render(){
   $("qno").textContent = "Q" + (i+1) + " / " + Q.length;
   $("bar").style.width = (i / Q.length * 100) + "%";
@@ -110,7 +111,7 @@ function render(){
 }
 function pick(s){ answers[i] = Q[i][s][1]; i++; if (i < Q.length) render(); else finish(); }
 function back(){ if (i > 0){ i--; render(); } }
-function finish(){
+function finish(){ ev("2_結果まで到達");
   const score = {}; answers.forEach((k, n) => { score[k] = (score[k] || 0) + 1 + n / 1000; }); // 同点は後半の答えを優先
   showType(Object.keys(score).sort((a, b) => score[b] - score[a])[0], false);
 }
@@ -149,4 +150,5 @@ function copyShare(){
   navigator.clipboard.writeText(shareText + "\n" + SHARE_URL).then(done, () => { prompt("コピーしてね", SHARE_URL); });
 }
 </script>
+<script data-goatcounter="https://career-shindan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
