@@ -39,6 +39,10 @@
     <p class="catch" id="rCatch"></p>
     <div class="tags" id="rTags"></div>
   </div>
+  <div class="subtype hide" id="rSub">
+    <p class="sub2">サブタイプ：<span id="rSubName"></span></p>
+    <p class="second" id="rSubCatch"></p>
+  </div>
 
   <div class="rsec"><p class="rh"><span class="no en">01</span>あなたの本質</p><p class="body" id="rShort"></p></div>
   <div class="rsec"><p class="rh"><span class="no en">02</span>才能が光る瞬間</p><p class="body" id="rMoment"></p></div>
@@ -113,11 +117,14 @@ function pick(s){ answers[i] = Q[i][s][1]; i++; if (i < Q.length) render(); else
 function back(){ if (i > 0){ i--; render(); } }
 function finish(){ ev("2_結果まで到達");
   const score = {}; answers.forEach((k, n) => { score[k] = (score[k] || 0) + 1 + n / 1000; }); // 同点は後半の答えを優先
-  showType(Object.keys(score).sort((a, b) => score[b] - score[a])[0], false);
+  const ranked = Object.keys(score).sort((a, b) => score[b] - score[a]);
+  showType(ranked[0], false, ranked[1]); // 2位はサブタイプとして名前とひとことだけ出す
 }
 // 結果を見せる（browse=true はトップのカードから見たとき）
-function showType(k, browse){
+function showType(k, browse, sub){
   const t = D.types[k];
+  $("rSub").classList.toggle("hide", browse || !sub);
+  if (!browse && sub){ $("rSubName").textContent = D.types[sub].ja; $("rSubCatch").textContent = D.types[sub].catch.replace("あなたは、", ""); }
   $("rEye").textContent = browse ? "WORK TYPE" : "YOUR WORK TYPE";
   $("shareBox").classList.toggle("hide", browse);
   $("retry").textContent = browse ? "自分のタイプを診断する" : "もう一度診断する";
