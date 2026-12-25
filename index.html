@@ -1,73 +1,72 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>わたしらしい働き方診断｜つむぎ</title>
-<meta name="description" content="18の質問に答えるだけ。あなたの才能から、わたしらしい働き方が見つかる無料のお仕事診断。">
+<title>16タイプ別 わたしらしい働き方診断｜つむぎ</title>
+<meta name="description" content="自分の16タイプを選んで、5つの質問に答えるだけ。あなたに合いやすい働き方とお仕事が見つかる無料の診断。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=16">
 </head><body>
 <header class="bar"><a class="logo" href="./">わたしらしい働き方診断</a><span class="bar-sub en">TSUMUGI</span></header>
 <main class="wrap">
 
 <section id="top">
-  <h1>わたしらしい<br>働き方診断</h1>
-  <p class="sub">才能から見つける「本当に合うお仕事」</p>
-  <div class="hero" id="hero"></div>
-  <p class="lead">ふたつのうち、より「私らしい」ほうを直感で選ぶだけ。9つのタイプから、あなたの才能と、輝ける働き方が見つかります。</p>
-  <button class="btn" onclick="start()">診断をはじめる</button>
-  <p class="meta">全18問・約3分・無料</p>
-  <hr class="dash">
-  <p class="h2">9つのタイプ</p>
-  <p class="types-hint">カードを押すと、それぞれのタイプが見られます</p>
-  <div class="types" id="types"></div>
+  <h1>16タイプ別<br>わたしらしい<br>働き方診断</h1>
+  <p class="sub">タイプを選んで、5つ答えるだけ</p>
+  <div class="hero"><img src="img/hero.png" alt=""></div>
+  <p class="h2 center pick-h">あなたは何タイプ？</p>
+  <div class="t16" id="t16"></div>
+  <button class="btn btn-ghost gap" onclick="startFind()">わからない人は12問で調べる</button>
+  <p class="meta">タイプを選んで約1分・無料</p>
+  <p class="note" id="topNote"></p>
 </section>
 
 <section id="quiz" class="hide">
-  <p class="qno en" id="qno"></p>
+  <p class="qno" id="qno"></p>
   <div class="progress"><i id="bar"></i></div>
-  <p class="qtitle">どちらが、より私らしい？</p>
-  <button class="choice" id="ca" onclick="pick('a')"><small>A</small><br><span></span></button>
-  <button class="choice" id="cb" onclick="pick('b')"><small>B</small><br><span></span></button>
-  <div style="text-align:center"><button class="back" id="backBtn" onclick="back()">← ひとつ戻る</button></div>
+  <p class="qtitle" id="qtitle"></p>
+  <div id="choices"></div>
+  <button class="back" onclick="back()">← ひとつ戻る</button>
+</section>
+
+<section id="found" class="hide">
+  <div class="hero-type">
+    <p class="typeja">あなたに近いのは</p>
+    <p class="typename en" id="foundT"></p>
+    <p class="catch" id="foundC"></p>
+  </div>
+  <button class="btn btn-terra gap" id="foundBtn" onclick="startWork(T)"></button>
+  <div id="near" class="hide"><p class="h2 center pick-h">こちらも近いかも</p><div id="nearList"></div></div>
+  <button class="btn btn-ghost" onclick="goTop()">自分でタイプを選ぶ</button>
+  <p class="note">12問の、かんたんな目安です。公式の診断ではありません。しっくりくるほうを選んでね。</p>
 </section>
 
 <section id="result" class="hide">
-  <p class="eyebrow en" id="rEye">YOUR WORK TYPE</p>
   <div class="hero-type">
-    <div class="emblem pic" id="rEmblem"><img id="rPic" src="img/hero.png" alt=""></div>
-    <p class="typename en" id="rEn"></p><p class="typeja" id="rJa"></p>
+    <div class="emblem pic"><img id="rPic" src="img/hero.png" alt=""></div>
+    <p class="typename en" id="rT"></p>
+    <p class="typeja">あなたに合いやすいのは</p>
     <p class="catch" id="rCatch"></p>
     <div class="tags" id="rTags"></div>
   </div>
-  <div class="subtype hide" id="rSub">
-    <p class="sub2">サブタイプ：<span id="rSubName"></span></p>
-    <p class="second" id="rSubCatch"></p>
-  </div>
-
-  <div class="rsec"><p class="rh"><span class="no en">01</span>あなたの本質</p><p class="body" id="rShort"></p></div>
-  <div class="rsec"><p class="rh"><span class="no en">02</span>才能が光る瞬間</p><p class="body" id="rMoment"></p></div>
-  <div class="rsec"><p class="rh"><span class="no en">03</span>お仕事で気をつけたいポイント</p><p class="body" id="rCaution"></p></div>
-  <div class="rsec"><p class="rh"><span class="no en">04</span>あなたに合うお仕事</p><div class="jobs" id="rJobs"></div></div>
-  <div class="rsec"><p class="rh"><span class="no en">05</span>才能が一気に花開くとき</p><p class="teaser" id="rTeaser"></p></div>
+  <div class="rsec"><p class="rh"><span class="no en">01</span><span id="h1t"></span></p><p class="body" id="rType"></p></div>
+  <div class="rsec"><p class="rh"><span class="no en">02</span>合いやすい働き方</p><p class="body" id="rWork"></p></div>
+  <div class="rsec"><p class="rh"><span class="no en">03</span>合いそうなお仕事</p><div class="jobs" id="rJobs"></div></div>
+  <div class="rsec"><p class="rh"><span class="no en">04</span>いまのモヤモヤに</p><p class="moya" id="rMoyaT"></p><p class="body" id="rMoya"></p></div>
+  <div class="rsec"><p class="rh"><span class="no en">05</span>しんどくなりやすいとき</p><p class="body" id="rHard"></p></div>
 
   <div class="lock">
     <p class="en lock-en">TO BE CONTINUED</p>
-    <h3>ここから先は、<br>あなただけの<br>お仕事診断完全版</h3>
-    <p class="free">完全版を、今なら <b>無料</b> でお届け</p>
+    <h3>続きは、LINEで<br>無料で受け取れます</h3>
     <ul class="toc">
-      <li>🔒 あなたの才能（完全版）</li>
-      <li>🔒 お仕事で活かせる3つの強み</li>
-      <li>🔒 あなたが輝ける働き方</li>
-      <li>🔒 才能を活かせるお仕事（全6つ）</li>
-      <li>🔒 選ぶと苦労しやすいお仕事</li>
-      <li>🔒 仕事でありがちな壁と乗り越え方</li>
-      <li>🔒 ほかのタイプとの相性（喜ばれやすい・理解されにくい）</li>
-      <li>🔒 あなたに合うお仕事の始め方</li>
+      <li>🔒 しんどくなりやすい理由と、ラクになるコツ</li>
+      <li>🔒 合いそうなお仕事の残り2つ</li>
+      <li>🔒 はじめ方の3ステップ</li>
+      <li>🔒 働き方迷子を抜ける方法</li>
     </ul>
-    <p style="font-size:14px;font-weight:700;margin-bottom:16px">下のボタンを押すと、LINEに<br><span class="kw" id="rKw"></span> と入った状態で開くので<br>そのまま送信してね</p>
-    <a class="btn btn-terra" id="lineBtn" data-goatcounter-click="3_LINEボタン" target="_blank" rel="noopener">LINEで完全版を受け取る</a>
+    <p class="lead-line">ボタンを押すと、LINEに<br><span class="kw" id="rKw"></span> と入った状態で開くので<br>そのまま送信してね</p>
+    <a class="btn btn-terra" id="lineBtn" data-goatcounter-click="3_LINEボタン" target="_blank" rel="noopener">LINEで続きを受け取る</a>
   </div>
-  <div class="share" id="shareBox">
+  <div class="share">
     <p class="share-h">結果をシェアする</p>
     <div class="share-btns">
       <a id="shThreads" target="_blank" rel="noopener">Threads</a>
@@ -77,85 +76,82 @@
     </div>
   </div>
   <p class="note" id="note"></p>
-  <button class="btn btn-ghost" id="retry" onclick="location.href=location.pathname">もう一度診断する</button>
+  <button class="btn btn-ghost" onclick="goTop()">もう一度診断する</button>
 </section>
 
 </main>
 <footer class="foot en">TSUMUGI</footer>
-<script src="data.js"></script>
+<script src="data.js?v=16"></script>
 <script>
-const D = window.SHINDAN, Q = D.questions, K = Object.keys(D.types);
-let i = 0, answers = [];
-const $ = id => document.getElementById(id);
-const show = id => ["top","quiz","result"].forEach(s => $(s).classList.toggle("hide", s !== id));
-function art(k){ // イラスト（img/<タイプ>.png）があればそれを、なければ仮のシンボル
-  const w = document.createElement("div"); w.innerHTML = D.types[k].svg;
-  const img = new Image(); img.alt = D.types[k].ja;
-  img.onload = () => w.replaceChildren(img); img.src = "img/" + k + ".png";
-  return w;
-}
-// トップの大きい絵：img/hero.png があればそれ、なければ9タイプを並べる
-(function(){
-  const h = $("hero"), img = new Image(); img.alt = "";
-  const g = document.createElement("div"); g.className = "hero-grid";
-  K.forEach(k => g.appendChild(art(k))); h.appendChild(g);
-  img.onload = () => h.replaceChildren(img); img.src = "img/hero.png";
-  K.forEach(k => { const c = document.createElement("button"); c.type = "button"; c.className = "tcard"; c.onclick = () => showType(k, true);
-    c.innerHTML = '<div class="tname" style="background:' + D.types[k].color + '"><img src="img/' + k + '.png" alt=""><span class="en">' + D.types[k].en + '</span><b>' + D.types[k].kw + '</b></div><p>' + D.types[k].catch.replace("あなたは、","") + '</p>';
-    $("types").appendChild(c); });
-})();
+const D = window.S16, $ = id => document.getElementById(id);
+let mode = "work", T = "", i = 0, ans = [];
+const fill = (s, t) => s.replaceAll("{T}", t).replaceAll("{c}", D.types[t].c).replaceAll("{p}", D.types[t].p).replaceAll("{h}", D.types[t].h).replaceAll("{s}", D.types[t].s[0]);
+const mark = s => s.replace(/【(.+?)】/g, '<b class="place">$1</b>');
 function ev(n){ try{ if(window.goatcounter && goatcounter.count) goatcounter.count({path:n, title:n, event:true}); }catch(e){} }
-function start(){ ev("1_診断スタート"); i = 0; answers = []; show("quiz"); render(); window.scrollTo(0,0); }
+function show(id){ ["top","quiz","found","result"].forEach(s => $(s).classList.toggle("hide", s !== id)); window.scrollTo(0,0); }
+function goTop(){ show("top"); }
+$("topNote").textContent = D.note; $("note").textContent = D.note;
+D.groups.forEach(g => { const l = document.createElement("p"); l.className = "glabel " + g.c; l.textContent = g.ja; $("t16").appendChild(l); g.t.forEach(t => { const b = document.createElement("button"); b.type = "button"; b.className = "t16b en " + g.c; b.textContent = t; b.onclick = () => startWork(t); $("t16").appendChild(b); }); });
+
+function startFind(){ ev("1b_12問で調べる"); mode = "find"; i = 0; ans = []; show("quiz"); render(); }
+function startWork(t){ T = t; ev("1_診断スタート"); ev("1_タイプ_" + t); mode = "work"; i = 0; ans = []; show("quiz"); render(); }
+const list = () => mode === "find" ? D.find : D.questions;
 function render(){
-  $("qno").textContent = "Q" + (i+1) + " / " + Q.length;
-  $("bar").style.width = (i / Q.length * 100) + "%";
-  $("ca").querySelector("span").textContent = Q[i].a[0];
-  $("cb").querySelector("span").textContent = Q[i].b[0];
-  $("backBtn").style.visibility = i ? "visible" : "hidden";
+  const q = list()[i];
+  $("qno").textContent = (mode === "work" ? T + "さん　" : "") + "Q" + (i+1) + " / " + list().length;
+  $("bar").style.width = (i / list().length * 100) + "%";
+  $("qtitle").textContent = q.q;
+  $("choices").replaceChildren(...q.a.map(([label, v]) => { const b = document.createElement("button"); b.type = "button"; b.className = "choice"; b.textContent = label; b.onclick = () => pick(v); return b; }));
+  window.scrollTo(0,0);
 }
-function pick(s){ answers[i] = Q[i][s][1]; i++; if (i < Q.length) render(); else finish(); }
-function back(){ if (i > 0){ i--; render(); } }
-function finish(){ ev("2_結果まで到達");
-  const score = {}; answers.forEach((k, n) => { score[k] = (score[k] || 0) + 1 + n / 1000; }); // 同点は後半の答えを優先
-  const ranked = Object.keys(score).sort((a, b) => score[b] - score[a]);
-  showType(ranked[0], false, ranked[1]); // 2位はサブタイプとして名前とひとことだけ出す
+function pick(v){ ans[i] = v; i++; if (i < list().length) return render(); mode === "find" ? finishFind() : finishWork(); }
+function back(){ if (i > 0){ i--; render(); } else goTop(); }
+function finishFind(){
+  const has = l => ans.filter(v => v === l).length, ax = ["EI","SN","TF","JP"];
+  const best = ax.map(x => has(x[0]) > has(x[1]) ? x[0] : x[1]); T = best.join("");
+  // 2対1で分かれた軸だけ、反対側のタイプも「近いかも」に出す
+  const near = ax.map((x, n) => has(x[0]) % 3 ? best.map((l, m) => m === n ? x.replace(l, "") : l).join("") : "").filter(Boolean);
+  $("foundT").textContent = T; $("foundC").textContent = D.types[T].c + "のが得意な人が多いタイプ"; $("foundBtn").textContent = T + "で5問に答える";
+  $("near").classList.toggle("hide", !near.length);
+  $("nearList").replaceChildren(...near.map(t => { const b = document.createElement("button"); b.type = "button"; b.className = "choice"; const e = document.createElement("b"); e.className = "en"; e.textContent = t; b.append(e, "　" + D.types[t].c + "のが得意"); b.onclick = () => startWork(t); return b; }));
+  show("found");
 }
-// 結果を見せる（browse=true はトップのカードから見たとき）
-function showType(k, browse, sub){
-  const t = D.types[k];
-  $("rSub").classList.toggle("hide", browse || !sub);
-  if (!browse && sub){ $("rSubName").textContent = D.types[sub].ja; $("rSubCatch").textContent = D.types[sub].catch.replace("あなたは、", ""); }
-  $("rEye").textContent = browse ? "WORK TYPE" : "YOUR WORK TYPE";
-  $("shareBox").classList.toggle("hide", browse);
-  $("retry").textContent = browse ? "自分のタイプを診断する" : "もう一度診断する";
-  $("rPic").src = "img/" + k + ".png";
-  
-  $("rEn").textContent = t.en; $("rJa").textContent = t.ja; $("rCatch").textContent = t.catch;
-  $("rTags").innerHTML = t.keywords.map(w => "<span>" + w + "</span>").join("");
-  $("rShort").textContent = t.short; $("rTeaser").textContent = t.teaser;
-  $("rMoment").textContent = t.moment; $("rCaution").textContent = t.caution;
-  $("rJobs").innerHTML = t.jobs.map(j => "<span>" + j + "</span>").join("") + '<span class="locked">🔒 ほか' + t.jobs_more + 'つ</span>';
-  $("rKw").textContent = t.kw; $("note").textContent = D.note;
-  const b = $("lineBtn");
-  // タイプ名が入った状態でLINEのトークを開く（そのまま送信するだけ）
-  b.href = D.line_id ? "https://line.me/R/oaMessage/" + D.line_id + "/?" + encodeURIComponent(t.kw) : D.line_url;
-  setShare(t);
-  show("result"); window.scrollTo(0,0);
+function finishWork(){
+  const n = {}; ans.slice(0,3).forEach(v => n[v] = (n[v] || 0) + 1);
+  const top = Object.keys(n).find(k => n[k] >= 2) || "side"; // 3つともバラバラなら「会社員＋小さく副業」
+  ev("2_結果まで到達"); ev("2_モヤモヤ_" + D.moya[ans[4]].ja);
+  result(top, ans[3], ans[4]);
 }
-// シェア：結果のタイプ＋診断のトップのURL（完全版のURLは出さない）
-const SHARE_URL = "https://career-shindan.github.io/";
+function result(w, f, m){
+  const t = D.types[T], W = D.works[w];
+  $("rPic").src = "img/" + W.img + ".png"; $("rT").textContent = T;
+  $("rCatch").textContent = W.ja + " × " + D.fields[f];
+  $("rTags").innerHTML = t.s.map(x => "<span>" + x + "</span>").join("");
+  $("h1t").textContent = T + "さんの得意";
+  $("rType").innerHTML = t.c + "のが得意な人が多い" + T + "さん。\n<b class=\"place\">" + t.p + "</b>だと、力が出やすいです🌿";
+  $("rWork").innerHTML = "<b class=\"mid\">" + W.catch + "</b>\n" + W.body;
+  $("rJobs").innerHTML = "<span>" + D.jobs[w][f][0] + '</span><span class="locked">🔒 ほか2つ</span>';
+  $("rMoyaT").textContent = "「" + D.moya[m].ja + "」"; $("rMoya").innerHTML = mark(fill(D.moya[m].a, T));
+  $("rHard").innerHTML = mark(T + "さんは、【" + t.h + "】にしんどくなりやすい人が多いです。\nでも実は、これには理由があって…");
+  $("rKw").textContent = W.kw;
+  $("lineBtn").href = "https://line.me/R/oaMessage/" + D.line_id + "/?" + encodeURIComponent(W.kw);
+  setShare(W.ja + " × " + D.fields[f]); show("result");
+}
 let shareText = "";
-function setShare(t){
-  shareText = "わたしは【" + t.ja + "】でした！\n" + t.catch + "\n\n18問・約3分の無料診断👇\n#わたしらしい働き方診断";
-  const all = encodeURIComponent(shareText + "\n" + SHARE_URL);
+function setShare(r){
+  shareText = T + "のわたしに合いやすい働き方は【" + r + "】でした！\n\n16タイプを選んで5問の無料診断👇";
+  const all = encodeURIComponent(shareText + "\n" + D.site);
   $("shThreads").href = "https://www.threads.net/intent/post?text=" + all;
-  $("shX").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText) + "&url=" + encodeURIComponent(SHARE_URL);
+  $("shX").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText) + "&url=" + encodeURIComponent(D.site);
   $("shLine").href = "https://line.me/R/share?text=" + all;
 }
 function copyShare(){
-  const b = $("shCopy"), done = () => { b.textContent = "コピーしました！"; setTimeout(() => b.textContent = "リンクをコピー", 2000); };
-  navigator.clipboard.writeText(shareText + "\n" + SHARE_URL).then(done, () => { prompt("コピーしてね", SHARE_URL); });
+  const b = $("shCopy");
+  navigator.clipboard.writeText(shareText + "\n" + D.site).then(() => { b.textContent = "コピーしました！"; setTimeout(() => b.textContent = "リンクをコピー", 2000); }, () => prompt("コピーしてね", D.site));
 }
+// 投稿から ?t=INFP で来た人は、タイプ選びをとばして質問から
+const qt = (new URLSearchParams(location.search).get("t") || "").toUpperCase();
+if (Object.hasOwn(D.types, qt)) { T = qt; show("quiz"); render(); addEventListener("load", () => setTimeout(() => { ev("1_診断スタート"); ev("1_タイプ_" + qt); }, 800)); }
 </script>
 <script data-goatcounter="https://career-shindan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

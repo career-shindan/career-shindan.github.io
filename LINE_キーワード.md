@@ -1,5 +1,15 @@
 # LINE の自動応答に入れる一覧
 
+## いまの診断（16タイプ版・2026-12-25〜）
+
+| キーワード | 返すリンク |
+|---|---|
+| 会社員 | https://career-shindan.github.io/full/w16-7c1e5a92.html |
+| 小さく副業 | https://career-shindan.github.io/full/w16-b38d04f6.html |
+| フリーランス | https://career-shindan.github.io/full/w16-e95a2c71.html |
+
+## 前の診断（9タイプ版。リンクは残してある）
+
 診断の結果ページで「LINEで◯◯と送ってね」と案内している。
 LINE公式アカウントの「自動応答」で、キーワードごとに下のリンクを返すように設定する。
 

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>会社員｜わたしらしい働き方診断 完全版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=16"></head>
+<body><header class="bar"><a class="logo" href="../">わたしらしい働き方診断</a><span class="bar-sub en">TSUMUGI</span></header>
+<main class="wrap">
+<div class="hero-type"><div class="emblem pic"><img id="pic" src="../img/hero.png" alt=""></div>
+<p class="typeja">完全版</p><p class="catch">会社員</p><p id="wc"></p></div>
+<p class="h2 center pick-h">あなたのタイプを選んでね</p>
+<div class="t16" id="t16"></div>
+<div id="typeBox" class="hide">
+<section class="sec"><h2><span><span id="tn"></span>さんの3つの強み</span></h2><div class="jobs" id="st"></div><p class="body gap" id="tc"></p></section>
+<section class="sec"><h2>しんどくなりやすい理由</h2><p class="body" id="why"></p></section>
+<section class="sec"><h2>ラクになるコツ</h2><p class="body" id="tip"></p></section>
+</div>
+<section class="sec"><h2>合いそうなお仕事</h2><div id="jobs"></div></section>
+<section class="sec"><h2>はじめ方の3ステップ</h2><div id="steps"></div></section>
+<section class="sec"><h2>働き方迷子を抜ける方法</h2><div class="voice">女性が毎日笑顔で働けますように。
+そんな気持ちで発信している、つむぎです🌿
+
+私は、ママになってから働き方で3年ぐらい悩んでいました😢
+
+育児と仕事を両立したいのに、これまで通りにいかない毎日。
+「すみません、子どもが…」ってよく謝っていました。
+
+時短勤務の面接を受けても、時短でお給料をしっかり出してくれる会社は少なくて…。
+8回も落ちて、ボロボロでした😭
+
+どうせなら、自分らしく働きたい。
+そう思っていた時、プロに無料で相談できると聞いて、勇気を出して相談してみることに。
+
+担当のお姉さんが聞き上手すぎて、話しているうちに頭が整理されてスッキリ…！！🥹
+3年の悩みが、あっさり解決しちゃったんです。
+
+「やりたいことに全力で取り組みたい！！」って心が決まって、子どものことも考えて、自由に動ける在宅フリーランスの道を選びました。
+
+今は、マイペースに、好きなことを仕事にしています。
+「すみません」ばかりだった私が、今はクライアント様に「ありがとう」って言われる毎日で🥹収入も、この働き方になってから3倍になりました。
+
+家庭と仕事のバランスを大事にしながら、理想だった『わたしらしい働き方』を叶えられています🙂‍↕️🌿
+
+こういう相談サービスって初回から有料なところが多いですが、ここは無料で、変な売り込みもなし。
+1人で3年悩むより、1回話を聞いてもらうほうがずっと早かったです🥹
+
+本当、もっと早く相談すればよかった…！😂
+
+もしあなたが過去の私みたいに、モヤモヤな毎日を過ごしていたとしても、自分から一歩動けば、働き方はちゃんと変えられます。
+その一歩は、話を聞いてもらうだけで大丈夫🕊️
+『あなたらしい働き方』を、あなたの手でつかんでくださいね。
+
+⇣ 私が相談したところはこちらです✊<a class="btn btn-terra vbtn" data-goatcounter-click="5_相談ボタン_会社員" href="https://r.8to.jp/FYekkMeqhSw2" target="_blank" rel="nofollow sponsored noopener">無料でお仕事の相談をしてみる</a><p class="meta"><span class="pr">PR</span></p></div></section>
+<p class="note" id="note"></p>
+<a class="btn btn-ghost" href="../">もう一度診断する</a>
+</main><footer class="foot en">TSUMUGI</footer>
+<script src="../data.js?v=16"></script><script>
+const D = window.S16, w = "emp", $ = id => document.getElementById(id), W = D.works[w];
+$("pic").src = "../img/" + W.img + ".png"; $("wc").textContent = W.catch; $("note").textContent = D.note;
+$("jobs").innerHTML = Object.keys(D.fields).map(f => '<div class="str"><b>' + D.fields[f] + '</b><p>' + D.jobs[w][f].join("／") + '</p></div>').join("");
+$("steps").innerHTML = D.steps[w].map((s, n) => '<div class="str"><b>' + (n + 1) + '</b><p>' + s + '</p></div>').join("");
+D.groups.forEach(g => { const l = document.createElement("p"); l.className = "glabel " + g.c; l.textContent = g.ja; $("t16").appendChild(l); g.t.forEach(t => { const b = document.createElement("button"); b.type = "button"; b.className = "t16b en " + g.c; b.textContent = t; b.onclick = () => {
+  document.querySelectorAll(".t16b").forEach(x => x.classList.toggle("on", x === b)); const y = D.types[t];
+  $("tn").textContent = t; $("st").innerHTML = y.s.map(x => "<span>" + x + "</span>").join("");
+  $("tc").innerHTML = y.c + "のが得意な人が多いタイプ。\n<b class='place'>" + y.p + "</b>だと、力が出やすいです🌿";
+  $("why").innerHTML = "<b class='place'>" + y.h + "</b>にしんどくなりやすいのは、\n" + y.w; $("tip").textContent = y.t;
+  $("typeBox").classList.remove("hide"); $("typeBox").scrollIntoView({behavior: "smooth"}); }; $("t16").appendChild(b); }); });
+</script><script data-goatcounter="https://career-shindan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>

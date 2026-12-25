@@ -6,6 +6,7 @@ import re
 - LINE_キーワード.md … LINE の自動応答に入れる一覧
 使い方: python3 build.py [公開URL]
 """
+raise SystemExit("9タイプ版（2026-12-25 まで）の作成用。いまは16タイプ版なので使わない（動かすと data.js が古い版に戻る）")
 import html, json, os, secrets, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
