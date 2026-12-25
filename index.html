@@ -54,7 +54,12 @@
   <div class="rsec"><p class="rh"><span class="no en">04</span>いまのモヤモヤに</p><p class="moya" id="rMoyaT"></p><p class="body" id="rMoya"></p></div>
   <div class="rsec"><p class="rh"><span class="no en">05</span>しんどくなりやすいとき</p><p class="body" id="rHard"></p></div>
 
-  <div class="lock">
+  <div id="full" class="hide">
+    <div class="rsec"><p class="rh"><span class="no en">06</span>ラクになるコツ</p><p class="body" id="fTip"></p></div>
+    <div class="rsec"><p class="rh"><span class="no en">07</span>はじめ方の3ステップ</p><div id="fSteps"></div></div>
+    <div class="rsec"><p class="rh"><span class="no en">08</span>働き方迷子を抜ける方法</p><div class="voice"><span id="fVoice"></span><a class="btn btn-terra vbtn" id="fLink" data-goatcounter-click="5_相談ボタン_LINEから" target="_blank" rel="nofollow sponsored noopener">無料でお仕事の相談をしてみる</a><p class="meta"><span class="pr">PR</span></p></div></div>
+  </div>
+  <div class="lock" id="lock">
     <p class="en lock-en">TO BE CONTINUED</p>
     <h3>続きは、LINEで<br>無料で受け取れます</h3>
     <ul class="toc">
@@ -81,9 +86,12 @@
 
 </main>
 <footer class="foot en">TSUMUGI</footer>
-<script src="data.js?v=16"></script>
+<script src="data.js?v=16"></script><script src="voice.js?v=16"></script>
 <script>
 const D = window.S16, $ = id => document.getElementById(id);
+// LINEのあいさつ・メニューから来た人（?from=line）は、結果をその場で全部見せる
+const LINE = new URLSearchParams(location.search).get("from") === "line";
+if (LINE) document.querySelector(".logo").href = "./?from=line";
 let mode = "work", T = "", i = 0, ans = [];
 const fill = (s, t) => s.replaceAll("{T}", t).replaceAll("{c}", D.types[t].c).replaceAll("{p}", D.types[t].p).replaceAll("{h}", D.types[t].h).replaceAll("{s}", D.types[t].s[0]);
 const mark = s => s.replace(/【(.+?)】/g, '<b class="place">$1</b>');
@@ -133,6 +141,15 @@ function result(w, f, m){
   $("rJobs").innerHTML = "<span>" + D.jobs[w][f][0] + '</span><span class="locked">🔒 ほか2つ</span>';
   $("rMoyaT").textContent = "「" + D.moya[m].ja + "」"; $("rMoya").innerHTML = mark(fill(D.moya[m].a, T));
   $("rHard").innerHTML = mark(T + "さんは、【" + t.h + "】にしんどくなりやすい人が多いです。\nでも実は、これには理由があって…");
+  if (LINE) {
+    ev("2L_LINEから全部表示");
+    $("rJobs").innerHTML = D.jobs[w][f].map(x => "<span>" + x + "</span>").join("");
+    $("rHard").innerHTML = mark("【" + t.h + "】にしんどくなりやすいのは、\n" + t.w);
+    $("fTip").textContent = t.t;
+    $("fSteps").innerHTML = D.steps[w].map((s, n) => '<div class="str"><b>' + (n + 1) + "</b><p>" + s + "</p></div>").join("");
+    $("fVoice").textContent = window.VOICE.text; $("fLink").href = window.VOICE.url;
+    $("full").classList.remove("hide"); $("lock").classList.add("hide");
+  }
   $("rKw").textContent = W.kw;
   $("lineBtn").href = "https://line.me/R/oaMessage/" + D.line_id + "/?" + encodeURIComponent(W.kw);
   setShare(W.ja + " × " + D.fields[f]); show("result");
