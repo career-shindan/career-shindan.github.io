@@ -4,7 +4,7 @@
 <meta name="description" content="自分の16タイプを選んで、5つの質問に答えるだけ。あなたに合いやすい働き方とお仕事が見つかる無料の診断。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=19">
 </head><body>
 <header class="bar"><a class="logo" href="./">わたしらしい働き方診断</a><span class="bar-sub en">TSUMUGI</span></header>
 <main class="wrap">
@@ -50,26 +50,14 @@
   </div>
   <div class="rsec"><p class="rh"><span class="no en">01</span><span id="h1t"></span></p><p class="body" id="rType"></p></div>
   <div class="rsec"><p class="rh"><span class="no en">02</span>合いやすい働き方</p><p class="body" id="rWork"></p></div>
-  <div class="rsec"><p class="rh"><span class="no en">03</span>合いそうなお仕事</p><div class="jobs" id="rJobs"></div></div>
+  <div class="rsec"><p class="rh"><span class="no en">03</span>合いそうなお仕事</p><p class="body jobs-lead" id="rField"></p><div id="rJobs"></div></div>
   <div class="rsec"><p class="rh"><span class="no en">04</span>いまのモヤモヤに</p><p class="moya" id="rMoyaT"></p><p class="body" id="rMoya"></p></div>
   <div class="rsec"><p class="rh"><span class="no en">05</span>しんどくなりやすいとき</p><p class="body" id="rHard"></p></div>
 
-  <div id="full" class="hide">
+  <div id="full">
     <div class="rsec"><p class="rh"><span class="no en">06</span>ラクになるコツ</p><p class="body" id="fTip"></p></div>
     <div class="rsec"><p class="rh"><span class="no en">07</span>はじめ方の3ステップ</p><div id="fSteps"></div></div>
-    <div class="rsec"><p class="rh"><span class="no en">08</span>働き方迷子を抜ける方法</p><div class="voice"><span id="fVoice"></span><a class="btn btn-terra vbtn" id="fLink" data-goatcounter-click="5_相談ボタン_LINEから" target="_blank" rel="nofollow sponsored noopener">無料でお仕事の相談をしてみる</a><p class="meta"><span class="pr">PR</span></p></div></div>
-  </div>
-  <div class="lock" id="lock">
-    <p class="en lock-en">TO BE CONTINUED</p>
-    <h3>続きは、LINEで<br>無料で受け取れます</h3>
-    <ul class="toc">
-      <li>🔒 しんどくなりやすい理由と、ラクになるコツ</li>
-      <li>🔒 合いそうなお仕事の残り2つ</li>
-      <li>🔒 はじめ方の3ステップ</li>
-      <li>🔒 働き方迷子を抜ける方法</li>
-    </ul>
-    <p class="lead-line">ボタンを押すと、LINEに<br><span class="kw" id="rKw"></span> と入った状態で開くので<br>そのまま送信してね</p>
-    <a class="btn btn-terra" id="lineBtn" data-goatcounter-click="3_LINEボタン" target="_blank" rel="noopener">LINEで続きを受け取る</a>
+    <div class="rsec"><p class="rh"><span class="no en">08</span>働き方迷子を抜ける方法</p><p class="body" id="fIntro"></p><p class="body bridge" id="fBridge"></p><div class="voice"><span id="fVoice"></span><a class="btn btn-terra vbtn" id="fLink" data-goatcounter-click="5_相談ボタン" target="_blank" rel="nofollow sponsored noopener">無料でお仕事の相談をしてみる</a><p class="meta"><span class="pr">PR</span></p></div></div>
   </div>
   <div class="share">
     <p class="share-h">結果をシェアする</p>
@@ -86,13 +74,16 @@
 
 </main>
 <footer class="foot en">TSUMUGI</footer>
-<script src="data.js?v=16"></script><script src="voice.js?v=16"></script>
+<script src="data.js?v=19"></script><script src="long.js?v=19"></script><script src="voice.js?v=19"></script>
 <script>
 const D = window.S16, $ = id => document.getElementById(id);
-// LINEのあいさつ・メニューから来た人（?from=line）は、結果をその場で全部見せる
+// 結果はいつも全部見せて、最後は相談のボタン。?from=line は、LINEから来た人を数えるための印
 const LINE = new URLSearchParams(location.search).get("from") === "line";
 if (LINE) document.querySelector(".logo").href = "./?from=line";
 let mode = "work", T = "", i = 0, ans = [];
+const L = D.long;
+const job = j => '<div class="str"><b>' + j + "</b><p>" + L.jobs[j] + "</p></div>";
+const steps = a => a.map((s, n) => '<div class="str"><b>' + (n + 1) + ". " + s[0] + "</b><p>" + s[1] + "</p></div>").join("");
 const fill = (s, t) => s.replaceAll("{T}", t).replaceAll("{c}", D.types[t].c).replaceAll("{p}", D.types[t].p).replaceAll("{h}", D.types[t].h).replaceAll("{s}", D.types[t].s[0]);
 const mark = s => s.replace(/【(.+?)】/g, '<b class="place">$1</b>');
 function ev(n){ try{ if(window.goatcounter && goatcounter.count) goatcounter.count({path:n, title:n, event:true}); }catch(e){} }
@@ -135,23 +126,18 @@ function result(w, f, m){
   $("rPic").src = "img/" + W.img + ".png"; $("rT").textContent = T;
   $("rCatch").textContent = W.ja + " × " + D.fields[f];
   $("rTags").innerHTML = t.s.map(x => "<span>" + x + "</span>").join("");
-  $("h1t").textContent = T + "さんの得意";
-  $("rType").innerHTML = t.c + "のが得意な人が多い" + T + "さん。\n<b class=\"place\">" + t.p + "</b>だと、力が出やすいです🌿";
-  $("rWork").innerHTML = "<b class=\"mid\">" + W.catch + "</b>\n" + W.body;
-  $("rJobs").innerHTML = "<span>" + D.jobs[w][f][0] + '</span><span class="locked">🔒 ほか2つ</span>';
-  $("rMoyaT").textContent = "「" + D.moya[m].ja + "」"; $("rMoya").innerHTML = mark(fill(D.moya[m].a, T));
-  $("rHard").innerHTML = mark(T + "さんは、【" + t.h + "】にしんどくなりやすい人が多いです。\nでも実は、これには理由があって…");
-  if (LINE) {
-    ev("2L_LINEから全部表示");
-    $("rJobs").innerHTML = D.jobs[w][f].map(x => "<span>" + x + "</span>").join("");
-    $("rHard").innerHTML = mark("【" + t.h + "】にしんどくなりやすいのは、\n" + t.w);
-    $("fTip").textContent = t.t;
-    $("fSteps").innerHTML = D.steps[w].map((s, n) => '<div class="str"><b>' + (n + 1) + "</b><p>" + s + "</p></div>").join("");
-    $("fVoice").textContent = window.VOICE.text; $("fLink").href = window.VOICE.url;
-    $("full").classList.remove("hide"); $("lock").classList.add("hide");
-  }
-  $("rKw").textContent = W.kw;
-  $("lineBtn").href = "https://line.me/R/oaMessage/" + D.line_id + "/?" + encodeURIComponent(W.kw);
+  $("h1t").textContent = T + "さんの才能";
+  $("rType").innerHTML = t.a + "\n\n<b class=\"place\">" + t.p + "</b>だと、この力が出やすいです🌿";
+  $("rWork").innerHTML = "<b class=\"mid\">" + W.catch + "</b>\n\n" + mark(fill(L.works[w], T));
+  $("rField").textContent = L.fields[f];
+  $("rMoyaT").textContent = "「" + D.moya[m].ja + "」"; $("rMoya").innerHTML = mark(fill(L.moya[m], T));
+  if (LINE) ev("2L_LINEから来て結果まで");
+  $("rJobs").innerHTML = D.jobs[w][f].map(job).join("");
+  $("rHard").innerHTML = mark("【" + t.h + "】に、しんどくなりやすい人が多いです。\n\n" + t.w);
+  $("fTip").textContent = t.t;
+  $("fSteps").innerHTML = steps(L.steps[w]);
+  $("fIntro").textContent = L.method.intro; $("fBridge").textContent = L.method.bridge;
+  $("fVoice").textContent = window.VOICE.text; $("fLink").href = window.VOICE.url;
   setShare(W.ja + " × " + D.fields[f]); show("result");
 }
 let shareText = "";

@@ -2,11 +2,7 @@
 
 ## いまの診断（16タイプ版・2026-12-25〜）
 
-| キーワード | 返すリンク |
-|---|---|
-| 会社員 | https://career-shindan.github.io/full/w16-7c1e5a92.html |
-| 小さく副業 | https://career-shindan.github.io/full/w16-b38d04f6.html |
-| フリーランス | https://career-shindan.github.io/full/w16-e95a2c71.html |
+キーワードは使わない。LINEのあいさつとメニューから https://career-shindan.github.io/?from=line を開くと、結果が全部出る。
 
 ## 前の診断（9タイプ版。リンクは残してある）
 

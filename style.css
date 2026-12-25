@@ -179,3 +179,9 @@ button.tcard{min-width:0}
 .lead-line{font-size:14px;font-weight:700;margin-bottom:16px}
 .sec h2{word-break:auto-phrase}
 .btn-ghost.gap{margin-top:26px;letter-spacing:.04em}
+.jobs-lead{margin-bottom:14px}
+#rJobs .jobs{margin-top:4px}
+.bridge{margin-top:1em;font-weight:900;margin-bottom:14px}
+.rsec .body,.sec .body,.msg{line-height:2.05}
+.msg{word-break:auto-phrase}
+.str p{line-height:1.9;margin-top:2px}
